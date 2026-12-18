@@ -7,8 +7,9 @@ from statsmodels.tsa.arima.model import ARIMA
 from supabase import create_client
 
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
-TABLE = os.getenv("INCIDENTS_TABLE", "incidents")
-TIME, ZONE = os.getenv("TIME_COL", "created_at"), os.getenv("ZONE_COL", "location")
+TABLE = os.getenv("INCIDENTS_TABLE", "incident_reports")
+TIME = os.getenv("TIME_COL", "incident_at")
+ZONE = os.getenv("ZONE_COL", "location_code")
 LAT, LNG = os.getenv("LAT_COL", "latitude"), os.getenv("LNG_COL", "longitude")
 DATE_COL, CLOCK_COL = os.getenv("DATE_COL"), os.getenv("CLOCK_COL")
 ORDER = DATE_COL or TIME
