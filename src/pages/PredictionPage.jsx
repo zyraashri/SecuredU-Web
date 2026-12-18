@@ -69,7 +69,13 @@ function HeatGrid({ levels }) {
         </table>
       </div>
       <p className="pp-scale">
-        Low {[0, 1, 2, 3, 4, 5].map((n) => <i key={n} className={`pp-lvl${n}`} />)} High
+        <span>Low</span>
+        <span className="pp-scale__bar" aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5].map((n) => (
+            <i key={n} className={`pp-lvl${n}`} />
+          ))}
+        </span>
+        <span>High</span>
       </p>
     </>
   );
@@ -99,7 +105,7 @@ export default function PredictionPage() {
     <div className="pp">
       <header className="pp-header">
         <div>
-          <h1>Prediction dashboard (ARIMA model)</h1>
+          <h1>Prediction Dashboard</h1>
           <p>{DEMO ? 'Sample data, for design preview only.' : 'Use the forecast to plan patrols.'}</p>
         </div>
         <div className="pp-range">
@@ -122,13 +128,20 @@ export default function PredictionPage() {
           <div className="pp-grid pp-grid--3">
             <StatCard
               icon="bar"
-              label={`Predicted incidents (next ${range} days)`}
+              label={`Predicted Incidents (next ${range} days)`}
               value={s.total}
               delta={s.change}
               deltaLabel={`vs previous ${range} days`}
             />
-            <StatCard icon="list" tone="orange" label="Average per day" value={s.average} />
-            <StatCard icon="alert" tone="red" label="Peak risk time" value={s.peak} />
+            <StatCard
+              icon="list"
+              tone="orange"
+              label="Average per Day"
+              value={s.average}
+              delta={s.averageChange ?? s.change}
+              deltaLabel={`vs previous ${range} days`}
+            />
+            <StatCard icon="alert" tone="red" label="Peak Risk Time" value={s.peak} />
           </div>
 
           <Panel className="pp-section" title="Summary" subtitle={`What to expect in the next ${range} days`}>
@@ -171,16 +184,16 @@ export default function PredictionPage() {
             </ul>
           </Panel>
 
-          <Panel className="pp-section" title="Predicted incident trend" subtitle="Actual vs forecast incidents per day">
+          <Panel className="pp-section" title="Predicted Incident Trend" subtitle="Actual vs forecast incidents per day">
             <ForecastChart history={data.history} forecast={data.forecast} />
           </Panel>
 
           <div className="pp-grid pp-grid--2 pp-section">
-            <Panel title="High-risk times" subtitle="Predicted risk by time of day, from the last 90 days">
+            <Panel className="pp-card--center" title="High-Risk Times" subtitle="Predicted risk by time of day, from the last 90 days">
               <HeatGrid levels={data.timeRisk} />
             </Panel>
 
-            <Panel title="High-risk zone prediction" subtitle="Predicted risk level across campus areas">
+            <Panel title="High-Risk Zone Prediction" subtitle="Predicted risk level across campus areas">
               <RiskMap heat={data.heat ?? []} zones={data.zones ?? []}>
                 {data.zones?.length > 0 && (
                   <ul className="pp-zones pp-map__zones">
@@ -210,7 +223,7 @@ export default function PredictionPage() {
             </Panel>
           </div>
         </>
-      )}  
+      )}
     </div>
   );
 }

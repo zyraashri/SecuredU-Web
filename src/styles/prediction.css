@@ -14,7 +14,7 @@
   color: var(--pp-text);
 }
 
-/* Header */
+/* ---------- Header ---------- */
 .pp-header {
   display: flex;
   flex-wrap: wrap;
@@ -32,11 +32,11 @@
 .pp-seg button[aria-pressed='true'] { background: var(--pp-accent); color: #fff; }
 .pp-seg button:focus-visible { outline: 2px solid var(--pp-accent); outline-offset: -2px; }
 
-/* States */
+/* ---------- States ---------- */
 .pp-state { margin: 0; padding: 24px; text-align: center; color: var(--pp-muted); }
 .pp-state--error { color: var(--pp-bad); }
 
-/* Cards */
+/* ---------- Cards ---------- */
 .pp-card {
   background: var(--pp-surface);
   border: 1px solid var(--pp-border);
@@ -48,7 +48,7 @@
 .pp-card__head h2 { margin: 0; font-size: 1.05rem; }
 .pp-card__head p { margin: 2px 0 0; color: var(--pp-muted); font-size: 0.85rem; }
 
-/* Grids */
+/* ---------- Grids ---------- */
 .pp-grid { display: grid; gap: var(--pp-gap); }
 .pp-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pp-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -56,18 +56,21 @@
   .pp-grid--3, .pp-grid--2 { grid-template-columns: 1fr; }
 }
 
-/* Summary */
-.pp-insights { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.pp-insights li { display: flex; gap: 12px; align-items: flex-start; }
-.pp-insights svg { flex: none; margin-top: 2px; color: var(--pp-accent); }
-.pp-insights p { margin: 0; }
-.pp-insights__action {
-  margin-top: 4px; padding: 10px 12px; border-radius: 8px; background: #eef4ff; font-weight: 500;
+/* ---------- Summary ---------- */
+.pp-insights { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pp-insights li {
+  display: flex; gap: 12px; align-items: center; padding: 10px 12px;
+  border: 1px solid #d5d5d5; border-radius: 8px; color: #000;
 }
+.pp-insights svg { flex: none; margin-top: 0; color: #000; }
+.pp-insights p { margin: 0; color: #000; }
+.pp-insights strong { color: #e01010; }
+.pp-insights__action { margin-top: 0; background: transparent; font-weight: 400; }
+.pp-insights__action p::before { content: 'Recommendation: '; color: #3f8f2f; }
 
-/* Stat cards */
+/* ---------- Stat cards ---------- */
 .pp-stat {
-  display: flex; gap: 14px; align-items: center;
+  display: flex; gap: 14px; align-items: flex-start;   /* label + value start at the same height in every card */
   background: var(--pp-surface); border: 1px solid var(--pp-border); border-radius: 12px; padding: 18px 20px;
 }
 .pp-stat__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; flex: none; }
@@ -81,38 +84,72 @@
 .pp-bad { color: var(--pp-bad); }
 .pp-good { color: var(--pp-good); }
 
-/* Heat grid */
+/* ---------- Risk colours (time table, legend, zone dots) ---------- */
+.pp-lvl0 { background: #7dd663; }
+.pp-lvl1 { background: #66a653; }
+.pp-lvl2 { background: #f7ce4a; }
+.pp-lvl3 { background: #ef9138; }
+.pp-lvl4 { background: #ff1010; }
+.pp-lvl5 { background: #d0362c; }
+
+/* ---------- High-risk times: heat table ---------- */
 .pp-table-wrap { overflow-x: auto; }
-.pp-heat { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: 0.78rem; }
+.pp-heat {
+  width: 100%;
+  table-layout: fixed;            /* equal day columns, not sized by content */
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 0.78rem;
+}
 .pp-heat th { font-weight: 500; color: var(--pp-muted); text-align: center; white-space: nowrap; }
+
+/* time labels: fixed column on the left; the 7 day columns share the rest equally */
+.pp-heat thead th:first-child,
+.pp-heat tbody th { width: 96px; }
 .pp-heat tbody th { text-align: right; padding-right: 6px; }
 .pp-heat td { height: 30px; border-radius: 4px; }
-.pp-scale { display: flex; align-items: center; gap: 4px; margin: 12px 0 0; font-size: 0.78rem; color: var(--pp-muted); }
-.pp-scale i { width: 22px; height: 10px; border-radius: 2px; display: inline-block; }
 
-.pp-lvl0 { background: #e6f4ea; }
-.pp-lvl1 { background: #cfe9c8; }
-.pp-lvl2 { background: #f6e9a6; }
-.pp-lvl3 { background: #f9c97a; }
-.pp-lvl4 { background: #f0895c; }
-.pp-lvl5 { background: #d64545; }
+/* the table fills the whole card (width and height) */
+.pp-card--center { display: flex; flex-direction: column; }
+.pp-card--center .pp-table-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.pp-card--center .pp-heat { flex: 1; width: 100%; height: 100%; max-width: none; margin: 0; }
 
-/* Zones */
-.pp-zones { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.pp-zones li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--pp-border); }
-.pp-zones li:last-child { border-bottom: 0; }
-.pp-zones li > div { flex: 1; display: flex; flex-direction: column; }
-.pp-zones li > div span { font-size: 0.8rem; color: var(--pp-muted); }
-.pp-swatch { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-.pp-zones__change { font-weight: 600; font-size: 0.85rem; }
+/* Legend: Low [swatches] High, centred under the table */
+.pp-scale {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin: 12px 0 0;
+  font-size: 0.78rem;
+  color: var(--pp-muted);
+}
+.pp-scale__bar { display: flex; gap: 3px; }
+.pp-scale i {
+  width: 28px;
+  height: 12px;
+  border-radius: 3px;
+  display: block;
+}
 
 .pp-sr {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* Trend chart */
+/* ---------- Zones ---------- */
+.pp-zones { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pp-zones li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--pp-border); }
+.pp-zones li:last-child { border-bottom: 0; }
+.pp-zones li > div { flex: 1; display: flex; flex-direction: column; }
+.pp-zones li > div span { font-size: 0.8rem; color: #555; }
+.pp-zones strong, .pp-zones__change { color: #000; }
+.pp-zones__change { font-weight: 600; font-size: 0.85rem; }
+.pp-swatch { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+
+/* ---------- Trend chart ---------- */
 .chart { overflow-x: auto; }
-.chart svg { width: 100%; min-width: 520px; font-size: 11px; fill: #6b7686; }
+.chart svg { display: block; max-width: none; font-size: 0.8rem; fill: var(--pp-muted); }  /* 0.8rem = same as the legend under the chart */
 .chart__grid { stroke: #e3e8ef; }
 .chart__start { stroke: #6b7686; stroke-dasharray: 4 3; }
 .chart__band { fill: rgba(214, 69, 69, 0.15); }
@@ -125,7 +162,6 @@
 .key--forecast::before { border-top: 3px dashed #d64545; }
 .key--band::before { border-top: 10px solid #f7dada; }
 
-/* Trend chart: hover details (minimal white box) */
 .chart__hit { fill: transparent; }
 .chart__tip { pointer-events: none; }
 .chart__tip line { stroke: #cbd2dc; }
@@ -135,127 +171,56 @@
   stroke: #e3e8ef;
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
 }
-.chart__tip text { fill: #6b7686; font-size: 11px; }
-.chart__tip .chart__tip-value { fill: #1b2430; font-size: 15px; font-weight: 700; }
-
-/* Summary: boxed rows, black icons, red highlights */
-.pp-insights { gap: 12px; }
-.pp-insights li { align-items: center; padding: 10px 12px; border: 1px solid #d5d5d5; border-radius: 8px; color: #000; }
-.pp-insights svg { color: #000; margin-top: 0; }
-.pp-insights p { color: #000; }
-.pp-insights strong { color: #e01010; }
-.pp-insights__action { margin-top: 0; background: transparent; font-weight: 400; }
-.pp-insights__action p::before { content: 'Recommendation: '; color: #3f8f2f; }
-
-
-
-/* Risk colours, used by both the time table and the zone dots */
-.pp-lvl0 { background: #7dd663; }
-.pp-lvl1 { background: #66a653; }
-.pp-lvl2 { background: #f7ce4a; }
-.pp-lvl3 { background: #ef9138; }
-.pp-lvl4 { background: #ff1010; }
-.pp-lvl5 { background: #d0362c; }
-
-/* High-risk zones: black names, grey risk label */
-.pp-zones strong, .pp-zones__change { color: #000; }
-.pp-zones li > div span { color: #555; }
-.pp-swatch { width: 14px; height: 14px; }
-
-/* Low–High legend: on its own line, centred under the table */
-.pp-scale { display: flex; justify-content: center; align-items: center; width: 100%; margin: 12px 0 0; }
-.pp-scale { justify-content: flex-end; padding-right: 3px; }
+.chart__tip text { fill: var(--pp-muted); font-size: 0.8rem; }
+.chart__tip .chart__tip-value { fill: var(--pp-text); font-size: 1rem; font-weight: 700; }
 
 /* ---------- High-risk zone map ---------- */
 .pp-map { position: relative; border-radius: 12px; overflow: hidden; background: #f1f1ee; }
-.pp-map__canvas { height: 420px; width: 100%; z-index: 0; }
+.pp-map__canvas { height: 320px; width: 100%; z-index: 0; }
 
 /* Zone list floats over the top-left of the map */
 .pp-map__zones {
-  position: absolute; top: 14px; left: 14px; z-index: 500; width: 250px; gap: 0;
+  position: absolute; top: 8px; left: 8px; z-index: 500; width: 190px; gap: 0; font-size: 0.78rem;
   background: #fff; border: 1px solid #d5d5d5; border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
-.pp-map__zones li { padding: 10px 12px; }
-.pp-map__zones li > div span { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-.pp-map__zones .pp-swatch { display: inline-block; }
-.pp-map__zones .pp-zones__change { font-size: 0.85rem; }
-.pp-map__zones .pp-zones__change.pp-bad { color: #e01010; }
-.pp-map__zones .pp-zones__change.pp-good { color: #3f8f2f; }
-
-/* Gradient legend, bottom-left */
-.pp-map__legend {
-  position: absolute; left: 14px; bottom: 28px; z-index: 500; width: 280px; padding: 6px 8px;
-  background: #fff; border: 1px solid #d5d5d5; border-radius: 4px; font-size: 0.72rem; color: #000;
-}
-.pp-map__bar { height: 10px; border: 1px solid #999; }
-.pp-map__scale { display: flex; justify-content: space-between; margin-top: 2px; }
-
-.pp-map__empty {
-  position: absolute; right: 14px; bottom: 28px; z-index: 500; max-width: 300px; margin: 0; padding: 8px 12px;
-  background: #fff; border: 1px solid #d5d5d5; border-radius: 8px; font-size: 0.8rem; color: var(--pp-muted);
-}
-
-/* Zone name beside each cluster */
-.leaflet-tooltip.pp-maplabel {
-  background: transparent; border: 0; box-shadow: none; padding: 0;
-  color: #000; font-size: 0.95rem; font-weight: 500; text-shadow: 0 0 3px #fff, 0 0 3px #fff;
-}
-.leaflet-tooltip.pp-maplabel::before { display: none; }
-
-/* Small screens: zone list sits above the map instead of covering it */
-@media (max-width: 700px) {
-  .pp-map { display: flex; flex-direction: column; }
-  .pp-map__zones { position: static; width: auto; order: -1; border-radius: 0; border-width: 0 0 1px; box-shadow: none; }
-  .pp-map__canvas { height: 340px; }
-  .pp-map__legend { width: 220px; }
-}
-
-/* ---------- High-risk zone map ---------- */
-.pp-map { position: relative; border-radius: 12px; overflow: hidden; background: #f1f1ee; }
-.pp-map__canvas { height: 420px; width: 100%; z-index: 0; }
-
-/* Zone list floats over the top-left of the map */
-.pp-map__zones {
-  position: absolute; top: 14px; left: 14px; z-index: 500; width: 250px; gap: 0;
-  background: #fff; border: 1px solid #d5d5d5; border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-}
-.pp-map__zones li { padding: 10px 12px; }
-.pp-map__zones li > div span { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-.pp-map__zones .pp-swatch { display: inline-block; }
-.pp-map__zones .pp-zones__change { font-size: 0.85rem; }
-.pp-map__zones .pp-zones__change.pp-bad { color: #e01010; }
-.pp-map__zones .pp-zones__change.pp-good { color: #3f8f2f; }
-
-/* Gradient legend, bottom-left */
-.pp-map__legend {
-  position: absolute; left: 14px; bottom: 28px; z-index: 500; width: 280px; padding: 6px 8px;
-  background: #fff; border: 1px solid #d5d5d5; border-radius: 4px; font-size: 0.72rem; color: #000;
-}
-.pp-map__bar { height: 10px; border: 1px solid #999; }
-.pp-map__scale { display: flex; justify-content: space-between; margin-top: 2px; }
-
-.pp-map__empty {
-  position: absolute; right: 14px; bottom: 28px; z-index: 500; max-width: 300px; margin: 0; padding: 8px 12px;
-  background: #fff; border: 1px solid #d5d5d5; border-radius: 8px; font-size: 0.8rem; color: var(--pp-muted);
-}
-
-/* Zone name beside each cluster */
-.leaflet-tooltip.pp-maplabel {
-  background: transparent; border: 0; box-shadow: none; padding: 0;
-  color: #000; font-size: 0.95rem; font-weight: 500; text-shadow: 0 0 3px #fff, 0 0 3px #fff;
-}
-.leaflet-tooltip.pp-maplabel::before { display: none; }
-
-/* Small screens: zone list sits above the map instead of covering it */
-@media (max-width: 700px) {
-  .pp-map { display: flex; flex-direction: column; }
-  .pp-map__zones { position: static; width: auto; order: -1; border-radius: 0; border-width: 0 0 1px; box-shadow: none; }
-  .pp-map__canvas { height: 340px; }
-  .pp-map__legend { width: 220px; }
-}
-
-/* Half-width card: smaller overlay so the map stays visible */
-.pp-map__zones { width: 190px; top: 8px; left: 8px; font-size: 0.78rem; }
 .pp-map__zones li { padding: 5px 9px; }
-.pp-map__legend { width: 190px; left: 8px; bottom: 24px; }
-.pp-map__canvas { height: 320px; }
+.pp-map__zones li > div span { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.pp-map__zones .pp-swatch { display: inline-block; }
+.pp-map__zones .pp-zones__change { font-size: 0.85rem; }
+.pp-map__zones .pp-zones__change.pp-bad { color: #e01010; }
+.pp-map__zones .pp-zones__change.pp-good { color: #3f8f2f; }
+
+/* Gradient legend, bottom-left */
+.pp-map__legend {
+  position: absolute; left: 8px; bottom: 24px; z-index: 500; width: 190px; padding: 6px 8px;
+  background: #fff; border: 1px solid #d5d5d5; border-radius: 4px; font-size: 0.72rem; color: #000;
+}
+.pp-map__bar { height: 10px; border: 1px solid #999; }
+.pp-map__scale { display: flex; justify-content: space-between; margin-top: 2px; }
+
+.pp-map__empty {
+  position: absolute; right: 14px; bottom: 28px; z-index: 500; max-width: 300px; margin: 0; padding: 8px 12px;
+  background: #fff; border: 1px solid #d5d5d5; border-radius: 8px; font-size: 0.8rem; color: var(--pp-muted);
+}
+
+/* Zone name beside each cluster */
+.leaflet-tooltip.pp-maplabel {
+  background: transparent; border: 0; box-shadow: none; padding: 0;
+  color: #000; font-size: 0.95rem; font-weight: 500; text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+}
+.leaflet-tooltip.pp-maplabel::before { display: none; }
+
+/* ---------- Small screens (keep this block last) ---------- */
+@media (max-width: 700px) {
+  /* zone list sits above the map instead of covering it */
+  .pp-map { display: flex; flex-direction: column; }
+  .pp-map__zones { position: static; width: auto; order: -1; border-radius: 0; border-width: 0 0 1px; box-shadow: none; }
+  .pp-map__canvas { height: 300px; }
+  .pp-map__legend { width: 220px; }
+
+  /* narrower time column so the day columns keep some width */
+  .pp-heat { font-size: 0.7rem; }
+  .pp-heat thead th:first-child,
+  .pp-heat tbody th { width: 72px; }
+  .pp-scale i { width: 22px; }
+}

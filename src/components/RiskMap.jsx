@@ -3,19 +3,12 @@ import L from 'leaflet';
 import { HeatLayer } from 'leaflet.heat';
 import 'leaflet/dist/leaflet.css';
 
-// Fallback view (IIUM Gombak) when the data has no coordinates at all.
 const FALLBACK_CENTER = [3.2515, 101.734];
 const GRADIENT = { 0.15: '#7dd663', 0.4: '#f7ce4a', 0.7: '#ef9138', 1: '#d0362c' };
 const TILES = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
 
 const hasCoords = (z) => Number.isFinite(z.lat) && Number.isFinite(z.lng);
 
-/**
- * Campus map with a risk-density heat layer.
- * heat:  [[lat, lng, incidentCount], ...]  (made by ml/predict.py)
- * zones: [{ name, level, change, lat, lng }]
- * children: overlay shown on top of the map (the zone list)
- */
 export default function RiskMap({ heat = [], zones = [], children }) {
   const el = useRef(null);
   const weights = heat.map((p) => p[2]);
@@ -23,14 +16,14 @@ export default function RiskMap({ heat = [], zones = [], children }) {
   const hi = weights.length ? Math.max(...weights) : 0;
 
   useEffect(() => {
-    const map = L.map(el.current, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+const map = L.map(el.current, { scrollWheelZoom: false, zoomControl: false, attributionControl: true });
+L.control.zoom({ position: 'bottomright' }).addTo(map);
     L.tileLayer(TILES, {
       subdomains: 'abcd',
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
     }).addTo(map);
 
-    // Frame the incidents; if there are none, frame the zone centres; else the fallback.
     const spots = heat.length ? heat.map((p) => [p[0], p[1]]) : zones.filter(hasCoords).map((z) => [z.lat, z.lng]);
     if (spots.length) map.fitBounds(L.latLngBounds(spots), { padding: [60, 60], maxZoom: 18 });
     else map.setView(FALLBACK_CENTER, 16);

@@ -12,21 +12,18 @@ const PBI_PAGES = [
   {
     path: 'heatmap',
     title: 'Heat map',
-    subtitle: 'Where incidents cluster across campus.',
     src: import.meta.env.VITE_PBI_HEATMAP_URL,
     envName: 'VITE_PBI_HEATMAP_URL',
   },
   {
     path: 'analytics',
-    title: 'Executive analytics',
-    subtitle: 'The big picture: how many cases, how they are progressing, and how fast we respond.',
+    title: 'Executive Analytics Dashboard',
     src: import.meta.env.VITE_PBI_ANALYTICS_URL,
     envName: 'VITE_PBI_ANALYTICS_URL',
   },
   {
     path: 'trends',
-    title: 'Incident trends',
-    subtitle: 'What happens, when it happens, and which type is most common.',
+    title: 'Incident Trends Analysis',
     src: import.meta.env.VITE_PBI_TRENDS_URL,
     envName: 'VITE_PBI_TRENDS_URL',
   },

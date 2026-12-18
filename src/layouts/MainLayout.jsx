@@ -2,10 +2,8 @@ import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
-// Using a PNG? Put it in src/assets/ and change the file name here (e.g. '../assets/logo.png').
 import logo from '../assets/SecuredU_logo.png';
 
-// 6 items in 2 labelled groups (Hick's law: few choices, chunked by task)
 const NAV = [
   {
     heading: 'Monitor',
@@ -18,8 +16,8 @@ const NAV = [
   {
     heading: 'Analyse',
     items: [
-      { to: '/analytics', label: 'Executive analytics', icon: 'bar' },
-      { to: '/trends', label: 'Incident trends', icon: 'trend' },
+      { to: '/analytics', label: 'Executive Analytics', icon: 'bar' },
+      { to: '/trends', label: 'Incident Trends', icon: 'trend' },
       { to: '/prediction', label: 'Prediction', icon: 'forecast' },
     ],
   },
@@ -27,7 +25,6 @@ const NAV = [
 
 export default function MainLayout() {
   const isWide = useMediaQuery('(min-width: 960px)');
-  // Wide screens remember "open", phones remember "closed": two flags, no effects needed
   const [desktopOpen, setDesktopOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navOpen = isWide ? desktopOpen : mobileOpen;

@@ -1,7 +1,7 @@
-"""Read incidents from Supabase, forecast with ARIMA, save the results back."""
 import os, sys, json, itertools, warnings
 from datetime import datetime, timezone
 import pandas as pd
+from pathlib import Path
 from dotenv import load_dotenv
 from statsmodels.tsa.arima.model import ARIMA
 from supabase import create_client
@@ -10,13 +10,15 @@ load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 TABLE = os.getenv("INCIDENTS_TABLE", "incidents")
 TIME, ZONE = os.getenv("TIME_COL", "created_at"), os.getenv("ZONE_COL", "location")
 LAT, LNG = os.getenv("LAT_COL", "latitude"), os.getenv("LNG_COL", "longitude")
+DATE_COL, CLOCK_COL = os.getenv("DATE_COL"), os.getenv("CLOCK_COL")
+ORDER = DATE_COL or TIME
 TZ = "Asia/Kuala_Lumpur"
 SLOTS = ["12 AM - 4 AM", "4 AM - 8 AM", "8 AM - 12 PM", "12 PM - 4 PM", "4 PM - 8 PM", "8 PM - 12 AM"]
 
 def load(db):
     rows, start = [], 0
     while True:
-        page = db.table(TABLE).select("*").order(TIME).range(start, start + 999).execute().data
+        page = db.table(TABLE).select("*").order(ORDER).range(start, start + 999).execute().data
         if not page:
             return pd.DataFrame(rows)
         rows += page
@@ -58,7 +60,11 @@ def change(now, before):
 
 def build(df, horizon):
     df = df.copy()
-    df["t"] = pd.to_datetime(df[TIME], utc=True, format="ISO8601").dt.tz_convert(TZ)
+    if DATE_COL and CLOCK_COL:  # local Malaysian date + time, no time zone stored
+        df["t"] = pd.to_datetime(df[DATE_COL].astype(str) + " " + df[CLOCK_COL].astype(str), errors="coerce").dt.tz_localize(TZ)
+    else:
+        df["t"] = pd.to_datetime(df[TIME], utc=True, format="ISO8601").dt.tz_convert(TZ)
+    df = df.dropna(subset=["t"])
     today = pd.Timestamp.now(TZ).normalize()
     df = df[df.t < today]  # today is incomplete
     if df.empty:
@@ -102,6 +108,7 @@ def build(df, horizon):
         "heat": heat_points(recent),
         "summary": {"total": round(total), "average": round(total / horizon, 1),
                     "change": change(total, daily.tail(horizon).sum()) if len(daily) >= horizon else None,
+                    "averageChange": change(total / horizon, daily.tail(horizon).mean()) if len(daily) >= horizon else None,
                     "peak": SLOTS[int(rate[[0, 1, 2, 3, 4]].sum(axis=1).idxmax())]},
     }
 

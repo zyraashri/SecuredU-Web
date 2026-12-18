@@ -42,6 +42,6 @@ export function demoPrediction(horizon) {
       { name: 'KAED', level: 'Medium', change: 3, lat: 3.251, lng: 101.7345 },
       { name: 'Mahallah Aminah', level: 'Low', change: -5, lat: 3.2552, lng: 101.736 },
     ],
-    summary: { total, average: Math.round((total / horizon) * 10) / 10, change: 5, peak: '8 PM - 12 AM' },
+    summary: { total, average: Math.round((total / horizon) * 10) / 10, change: 5, averageChange: 5, peak: '8 PM - 12 AM' },
   };
 }
