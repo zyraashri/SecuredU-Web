@@ -5,7 +5,8 @@ import 'leaflet/dist/leaflet.css';
 
 const FALLBACK_CENTER = [3.2515, 101.734];
 const GRADIENT = { 0.15: '#7dd663', 0.4: '#f7ce4a', 0.7: '#ef9138', 1: '#d0362c' };
-const TILES = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+const LEVEL_COLOR = { High: '#d0362c', Medium: '#f7ce4a', Low: '#7dd663' };
+const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 const hasCoords = (z) => Number.isFinite(z.lat) && Number.isFinite(z.lng);
 
@@ -16,12 +17,11 @@ export default function RiskMap({ heat = [], zones = [], children }) {
   const hi = weights.length ? Math.max(...weights) : 0;
 
   useEffect(() => {
-const map = L.map(el.current, { scrollWheelZoom: false, zoomControl: false, attributionControl: true });
-L.control.zoom({ position: 'bottomright' }).addTo(map);
+    const map = L.map(el.current, { scrollWheelZoom: false, zoomControl: false, attributionControl: true });
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
     L.tileLayer(TILES, {
-      subdomains: 'abcd',
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
 
     const spots = heat.length ? heat.map((p) => [p[0], p[1]]) : zones.filter(hasCoords).map((z) => [z.lat, z.lng]);
@@ -39,10 +39,16 @@ L.control.zoom({ position: 'bottomright' }).addTo(map);
       }).addTo(map);
     }
 
-    // Zone name next to each cluster, like the design.
-    zones.filter(hasCoords).forEach((z) => {
-      L.circleMarker([z.lat, z.lng], { radius: 0, opacity: 0, fillOpacity: 0, interactive: false })
-        .bindTooltip(z.name, { permanent: true, direction: 'right', offset: [14, 0], className: 'pp-maplabel' })
+    // One dot per zone, coloured by risk level. The top 5 zones keep a name label; the rest show it on hover.
+    zones.filter(hasCoords).forEach((z, i) => {
+      L.circleMarker([z.lat, z.lng], {
+        radius: 7,
+        color: '#fff',
+        weight: 2,
+        fillColor: LEVEL_COLOR[z.level] ?? LEVEL_COLOR.Low,
+        fillOpacity: 1,
+      })
+        .bindTooltip(z.name, { permanent: i < 5, direction: 'right', offset: [10, 0], className: 'pp-maplabel' })
         .addTo(map);
     });
 

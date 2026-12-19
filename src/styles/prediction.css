@@ -215,6 +215,7 @@
   /* zone list sits above the map instead of covering it */
   .pp-map { display: flex; flex-direction: column; }
   .pp-map__zones { position: static; width: auto; order: -1; border-radius: 0; border-width: 0 0 1px; box-shadow: none; }
+  .pp-map__zones { max-height: calc(100% - 100px); overflow-y: auto; }
   .pp-map__canvas { height: 300px; }
   .pp-map__legend { width: 220px; }
 

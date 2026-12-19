@@ -14,8 +14,7 @@ export default defineConfig({
         injectTo: 'head-prepend',
         attrs: {
           'http-equiv': 'Content-Security-Policy',
-          content: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.basemaps.cartocdn.com https://api.mapbox.com; connect-src 'self' https://*.supabase.co; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'",
-        },
+          content: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co; frame-src https://app.powerbi.com; object-src 'none'; base-uri 'self'",        },
       }],
     },
   ],

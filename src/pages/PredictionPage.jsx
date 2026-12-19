@@ -193,34 +193,34 @@ export default function PredictionPage() {
               <HeatGrid levels={data.timeRisk} />
             </Panel>
 
-            <Panel title="High-Risk Zone Prediction" subtitle="Predicted risk level across campus areas">
-              <RiskMap heat={data.heat ?? []} zones={data.zones ?? []}>
-                {data.zones?.length > 0 && (
-                  <ul className="pp-zones pp-map__zones">
-                    {data.zones.map((z) => {
-                      const lv = { Low: 1, Medium: 2, High: 4 }[z.level];
-                      return (
-                        <li key={z.name}>
-                          <div>
-                            <strong>{z.name}</strong>
-                            {lv != null && (
-                              <span>
-                                <i className={`pp-swatch pp-lvl${lv}`} aria-hidden="true" /> {z.level} Risk
-                              </span>
-                            )}
-                          </div>
-                          {z.change != null && (
-                            <span className={`pp-zones__change ${z.change > 0 ? 'pp-bad' : z.change < 0 ? 'pp-good' : ''}`}>
-                              {z.change >= 0 ? '+' : '-'}{Math.abs(z.change)}% {z.change > 0 ? '↑' : z.change < 0 ? '↓' : ''}
-                            </span>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
+            <Panel title="High-Risk Zone Prediction" subtitle="Top 5 campus areas by incidents in the last 90 days">
+  <RiskMap heat={data.heat ?? []} zones={data.zones ?? []}>
+    {data.zones?.length > 0 && (
+      <ul className="pp-zones pp-map__zones">
+        {data.zones.slice(0, 5).map((z) => {
+          const lv = { Low: 1, Medium: 2, High: 4 }[z.level];
+          return (
+            <li key={z.name}>
+              <div>
+                <strong>{z.name}</strong>
+                {lv != null && (
+                  <span>
+                    <i className={`pp-swatch pp-lvl${lv}`} aria-hidden="true" /> {z.level} Risk
+                  </span>
                 )}
-              </RiskMap>
-            </Panel>
+              </div>
+              {z.change != null && (
+                <span className={`pp-zones__change ${z.change > 0 ? 'pp-bad' : z.change < 0 ? 'pp-good' : ''}`}>
+                  {z.change >= 0 ? '+' : '-'}{Math.abs(z.change)}% {z.change > 0 ? '↑' : z.change < 0 ? '↓' : ''}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    )}
+  </RiskMap>
+</Panel>
           </div>
         </>
       )}
