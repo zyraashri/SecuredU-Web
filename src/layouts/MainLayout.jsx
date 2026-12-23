@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import logo from '../assets/SecuredU_logo.png';
+import GlobalSosMonitor from '../components/GlobalSosMonitor.jsx';
 
 const NAV = [
   {
@@ -51,6 +52,7 @@ export default function MainLayout() {
         </button>
         <img src={logo} alt="" className="topbar__logo" />
         <span className="topbar__title">SecuredU Monitoring System</span>
+        <GlobalSosMonitor />
       </header>
 
       <div className="shell__body">

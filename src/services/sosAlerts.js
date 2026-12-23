@@ -1,128 +1,209 @@
-import { DEMO, supabase } from './supabase.js';
 
-// Deliberately fictional records for local UI development only.
-// They are never returned in a production build.
-const DEMO_ALERTS = [
-  {
-    sosID: 'DEMO-SOS-001',
-    user_id: 'demo-student-001',
-    gpsLocation: 'IIUM Gombak Campus · Mahallah area',
-    latitude: 3.2565,
-    longitude: 101.7325,
-    status: 'active',
-    timestamp: new Date(Date.now() - 4 * 60 * 1000).toISOString(),
-    updated_at: new Date(Date.now() - 4 * 60 * 1000).toISOString(),
-  },
-  {
-    sosID: 'DEMO-SOS-002',
-    user_id: 'demo-student-002',
-    gpsLocation: 'IIUM Gombak Campus · Main road',
-    latitude: 3.251,
-    longitude: 101.7345,
-    status: 'acknowledged',
-    timestamp: new Date(Date.now() - 28 * 60 * 1000).toISOString(),
-    updated_at: new Date(Date.now() - 19 * 60 * 1000).toISOString(),
-  },
-  {
-    sosID: 'DEMO-SOS-003',
-    user_id: 'demo-student-003',
-    gpsLocation: 'IIUM Gombak Campus · Academic area',
-    latitude: 3.2552,
-    longitude: 101.736,
-    status: 'resolved',
-    timestamp: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
-    updated_at: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
-  },
-];
+import { supabase } from './supabase.js';
 
-function assertAuthorisedStaff(session) {
-  if (!session?.user) {
-    throw new Error(
-      'No authenticated OSEM session was found. Live SOS access must be opened with an authorised Supabase staff session.',
-    );
-  }
+// ==========================================
+// SOS MANAGEMENT API
+// ==========================================
 
-  const role = session.user.app_metadata?.role;
-  if (!['staff', 'admin'].includes(role)) {
-    throw new Error(
-      'This account does not have an authorised OSEM staff/admin role. Ask the OSEM system administrator to grant access.',
-    );
-  }
-}
-
-async function getAuthorisedSession() {
+async function invokeManagement(body) {
   if (!supabase) {
-    throw new Error('Supabase is not configured. Check the website environment settings.');
+    throw new Error(
+      'Supabase is not configured. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.'
+    );
   }
 
-  const { data, error } = await supabase.auth.getSession();
-  if (error) throw new Error(error.message);
+  const { data, error } = await supabase.functions.invoke(
+    'sos-management',
+    { body }
+  );
 
-  assertAuthorisedStaff(data.session);
-  return data.session;
+  if (error) {
+    let detail = '';
+
+    try {
+      const response = error.context;
+
+      if (response && typeof response.json === 'function') {
+        const payload = await response.json();
+        detail = payload?.error || payload?.message || '';
+      }
+    } catch {
+      // Keep the SDK's original error message.
+    }
+
+    throw new Error(
+      detail ||
+      error.message ||
+      'The SOS management service could not be reached.'
+    );
+  }
+
+  if (data?.error) {
+    throw new Error(data.error);
+  }
+
+  return data?.data ?? data;
 }
+
+// ==========================================
+// GET ALL SOS ALERTS
+// ==========================================
 
 export async function getSosAlerts() {
-  if (DEMO) return DEMO_ALERTS.map((alert) => ({ ...alert }));
-
-  await getAuthorisedSession();
-
-  const { data, error } = await supabase
-    .from('SOSAlert')
-    .select('sosID, user_id, gpsLocation, latitude, longitude, status, timestamp, updated_at')
-    .order('timestamp', { ascending: false })
-    .limit(200);
-
-  if (error) throw new Error(error.message);
-  return data ?? [];
+  return invokeManagement({
+    action: 'list',
+  });
 }
 
-export async function updateSosStatus(sosId, nextStatus, currentStatus) {
-  if (!['acknowledged', 'resolved'].includes(nextStatus)) {
-    throw new Error('Unsupported SOS status change.');
-  }
+// ==========================================
+// GET OSEM OFFICERS
+// ==========================================
 
-  if (DEMO) {
-    return {
-      sosID: sosId,
-      status: nextStatus,
-      updated_at: new Date().toISOString(),
-    };
-  }
+export async function getSosOfficers() {
+  return invokeManagement({
+    action: 'officers',
+  });
+}
 
-  await getAuthorisedSession();
+// ==========================================
+// UPDATE SOS STATUS
+// ==========================================
 
-  const { data, error } = await supabase
-    .from('SOSAlert')
-    .update({ status: nextStatus })
-    .eq('sosID', sosId)
-    .eq('status', currentStatus)
-    .select('sosID, status, updated_at')
-    .maybeSingle();
+export async function updateSosStatus(
+  sosId,
+  nextStatus,
+  currentStatus,
+  estimatedArrivalAt = null
+) {
+  const transitions = {
+    active: ['acknowledged', 'cancelled'],
+    acknowledged: ['resolved', 'cancelled'],
+  };
 
-  if (error) throw new Error(error.message);
-  if (!data) {
+  if (!transitions[currentStatus]?.includes(nextStatus)) {
     throw new Error(
-      'The SOS alert was not updated. It may have changed already, or your database permissions do not allow this action.',
+      `The transition from ${currentStatus} to ${nextStatus} is not allowed.`
     );
   }
 
-  return data;
+  return invokeManagement({
+    action: 'update_status',
+    sosId,
+    nextStatus,
+    currentStatus,
+    estimatedArrivalAt,
+  });
 }
 
+// ==========================================
+// ASSIGN OSEM OFFICER
+// ==========================================
+
+export async function assignSosOfficer(
+  sosId,
+  officerId,
+  note = '',
+  estimatedArrivalAt = null
+) {
+  if (!officerId) {
+    throw new Error('Choose an on-duty officer first.');
+  }
+
+  return invokeManagement({
+    action: 'assign_officer',
+    sosId,
+    officerId,
+    note: note.trim(),
+    estimatedArrivalAt,
+  });
+}
+
+// ==========================================
+// ADD INVESTIGATION NOTE
+// ==========================================
+
+export async function addSosNote(sosId, note) {
+  const cleanNote = note.trim();
+
+  if (!cleanNote) {
+    throw new Error('Write a note before saving.');
+  }
+
+  if (cleanNote.length > 2000) {
+    throw new Error('Notes must be 2,000 characters or fewer.');
+  }
+
+  return invokeManagement({
+    action: 'add_note',
+    sosId,
+    note: cleanNote,
+  });
+}
+
+// ==========================================
+// GET SOS ACTIVITY HISTORY
+// ==========================================
+
+export async function getSosHistory(sosId) {
+  return invokeManagement({
+    action: 'history',
+    sosId,
+  });
+}
+
+// ==========================================
+// UPDATE ESTIMATED ARRIVAL TIME
+// ==========================================
+
+export async function updateSosEta(sosId, estimatedArrivalAt) {
+  if (!estimatedArrivalAt) {
+    throw new Error('Choose an estimated arrival time first.');
+  }
+
+  return invokeManagement({
+    action: 'update_eta',
+    sosId,
+    estimatedArrivalAt,
+  });
+}
+
+// ==========================================
+// REALTIME SOS SUBSCRIPTION
+// ==========================================
+
 export function subscribeToSosAlerts(onChange) {
-  if (DEMO || !supabase) return () => {};
+  if (!supabase) {
+    console.error('Supabase is not configured.');
+    return () => {};
+  }
 
   const channel = supabase
-    .channel('osem-sos-alerts')
+    .channel('sos-alerts-live')
     .on(
       'postgres_changes',
-      { event: '*', schema: 'public', table: 'SOSAlert' },
-      onChange,
+      {
+        event: '*',
+        schema: 'public',
+        table: 'SOSAlert',
+      },
+      (payload) => {
+        onChange?.(payload);
+      }
+    )
+    .on(
+      'postgres_changes',
+      {
+        event: '*',
+        schema: 'public',
+        table: 'sos_response_assignments',
+      },
+      (payload) => {
+        onChange?.(payload);
+      }
     )
     .subscribe();
 
   return () => {
-    void supabase.removeChannel(channel);
+    supabase.removeChannel(channel);
   };
 }
