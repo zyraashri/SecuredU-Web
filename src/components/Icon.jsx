@@ -14,6 +14,13 @@ const PATHS = {
   refresh: 'M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0111.8-2L20 12M4 12l2.6 5a7 7 0 0011.8-2',
   search: 'm21 21-4.3-4.3M10.8 18a7.2 7.2 0 110-14.4 7.2 7.2 0 010 14.4z',
   chevron: 'm9 18 6-6-6-6',
+  file: 'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h8',
+  image: 'M4 4h16v16H4zM8.5 10a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM20 15l-5-5L5 20',
+  external: 'M14 3h7v7M10 14 21 3M19 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6',
+  check: 'M20 6 9 17l-5-5',
+  inbox: 'M4 4h16v16H4zM4 13h4l2 3h4l2-3h4',
+  info: 'M12 16v-4M12 8h.01M22 12a10 10 0 11-20 0 10 10 0 0120 0z',
+  user: 'M20 21a8 8 0 00-16 0m8-10a4 4 0 100-8 4 4 0 000 8z',
 };
 
 export default function Icon({ name, size = 20 }) {

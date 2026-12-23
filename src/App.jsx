@@ -1,9 +1,9 @@
 import { Route, Routes } from 'react-router-dom';
 import './App.css';
-import Card from './components/Card.jsx';
-import PageHeader from './components/PageHeader.jsx';
 import MainLayout from './layouts/MainLayout.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
+import IncidentsPage from './pages/IncidentsPage.jsx';
+import IncidentDetailsPage from './pages/IncidentDetailsPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 import PredictionPage from './pages/PredictionPage.jsx';
 import PowerBiPage from './pages/PowerBIPage.jsx';
@@ -31,25 +31,14 @@ const PBI_PAGES = [
   },
 ];
 
-// Incidents remains a placeholder until its management workflow is implemented.
-function ComingSoon({ title }) {
-  return (
-    <>
-      <PageHeader title={title} />
-      <Card>
-        <p className="empty">Coming soon</p>
-      </Card>
-    </>
-  );
-}
-
 export default function App() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
         <Route index element={<DashboardPage />} />
         <Route path="sos-alerts" element={<SOSAlertsPage />} />
-        <Route path="incidents" element={<ComingSoon title="Incidents" />} />
+        <Route path="incidents" element={<IncidentsPage />} />
+        <Route path="incidents/:id" element={<IncidentDetailsPage />} />
 
         {PBI_PAGES.map((page) => (
           <Route key={page.path} path={page.path} element={<PowerBiPage {...page} />} />
