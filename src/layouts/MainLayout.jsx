@@ -9,6 +9,7 @@ const NAV = [
     heading: 'Monitor',
     items: [
       { to: '/', label: 'Dashboard', icon: 'dashboard', end: true },
+      { to: '/sos-alerts', label: 'SOS Alerts', icon: 'alert' },
       { to: '/incidents', label: 'Incidents', icon: 'list' },
       { to: '/heatmap', label: 'Heat map', icon: 'map' },
     ],
@@ -58,7 +59,13 @@ export default function MainLayout() {
             <div key={group.heading} className="nav__group">
               <p className="nav__heading">{group.heading}</p>
               {group.items.map((item) => (
-                <NavLink key={item.to} to={item.to} end={item.end} className="nav__link" onClick={closeMobileNav}>
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className="nav__link"
+                  onClick={closeMobileNav}
+                >
                   <Icon name={item.icon} size={20} />
                   {item.label}
                 </NavLink>
@@ -66,7 +73,14 @@ export default function MainLayout() {
             </div>
           ))}
         </nav>
-        {navOpen && !isWide && <button type="button" className="scrim" aria-label="Close navigation" onClick={closeMobileNav} />}
+        {navOpen && !isWide && (
+          <button
+            type="button"
+            className="scrim"
+            aria-label="Close navigation"
+            onClick={closeMobileNav}
+          />
+        )}
 
         <main id="main" className="main" tabIndex={-1}>
           <Outlet />
