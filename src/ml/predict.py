@@ -1,16 +1,4 @@
-"""
-SecuredU forecast job.
 
-Reads incident reports from Supabase table "incident_reports", fits an ARIMA model to the
-daily incident count, and saves 7-day and 30-day forecasts (plus risk heatmap, zone
-ranking and map points) to the "predictions" table.
-
-Table columns used: incident_at (timestamptz, stored in UTC), location_code (text).
-
-Usage:
-    python src/ml/predict.py --dry-run    # print the summary only
-    python src/ml/predict.py              # save to Supabase
-"""
 import os, sys, json, itertools, warnings
 from datetime import datetime, timezone
 
