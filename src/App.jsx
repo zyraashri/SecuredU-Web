@@ -12,12 +12,6 @@ import SOSAlertsPage from './pages/SOSAlertsPage.jsx';
 // Power BI reports are configured through .env.local.
 const PBI_PAGES = [
   {
-    path: 'heatmap',
-    title: 'Heat map',
-    src: import.meta.env.VITE_PBI_HEATMAP_URL,
-    envName: 'VITE_PBI_HEATMAP_URL',
-  },
-  {
     path: 'analytics',
     title: 'Executive Analytics Dashboard',
     src: import.meta.env.VITE_PBI_ANALYTICS_URL,

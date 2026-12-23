@@ -12,7 +12,6 @@ const NAV = [
       { to: '/', label: 'Dashboard', icon: 'dashboard', end: true },
       { to: '/sos-alerts', label: 'SOS Alerts', icon: 'alert' },
       { to: '/incidents', label: 'Incidents', icon: 'list' },
-      { to: '/heatmap', label: 'Heat map', icon: 'map' },
     ],
   },
   {

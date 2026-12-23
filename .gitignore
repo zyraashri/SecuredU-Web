@@ -26,5 +26,6 @@ dist-ssr
 .env.*
 !.env.example
 !.env.demo
-ml/.env
+src/ml/.env
+.env.local
 __pycache__/
