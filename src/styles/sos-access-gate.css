@@ -1,0 +1,52 @@
+.sos-access-card {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border, #e4e7ec);
+  border-radius: 20px;
+  background: var(--surface, #fff);
+  box-shadow: 0 16px 40px rgba(16, 24, 40, 0.08);
+}
+.sos-access-card__icon {
+  display: grid;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 16px;
+  color: #167d70;
+  background: #e8f5f2;
+}
+.sos-access-card__content { flex: 1; min-width: 0; }
+.sos-access-card__eyebrow {
+  color: #167d70;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.sos-access-card h2 { margin: .4rem 0; font-size: 1.4rem; }
+.sos-access-card p { margin: .35rem 0 1.15rem; color: var(--text-muted, #667085); line-height: 1.55; }
+.sos-access-form { display: grid; gap: .65rem; max-width: 460px; }
+.sos-access-form label { font-size: .875rem; font-weight: 650; }
+.sos-access-form input {
+  width: 100%;
+  min-height: 46px;
+  padding: .7rem .85rem;
+  border: 1px solid var(--border, #d0d5dd);
+  border-radius: 10px;
+  color: inherit;
+  background: var(--surface, #fff);
+  font: inherit;
+}
+.sos-access-form input:focus {
+  outline: 3px solid rgba(22, 125, 112, .16);
+  border-color: #167d70;
+}
+.sos-access-error { margin: 0 !important; color: #b42318 !important; font-size: .875rem; }
+@media (max-width: 560px) {
+  .sos-access-card { flex-direction: column; }
+}

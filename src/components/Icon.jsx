@@ -1,5 +1,6 @@
 const PATHS = {
   menu: 'M4 6h16M4 12h16M4 18h16',
+  megaphone: 'M3 11v2a2 2 0 002 2h2l5 4V5l-5 4H5a2 2 0 00-2 2zm11-3a5 5 0 010 8m3-11a9 9 0 010 14',
   dashboard: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
   map: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14',

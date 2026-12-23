@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import './App.css';
 import MainLayout from './layouts/MainLayout.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
@@ -8,15 +8,10 @@ import NotFound from './pages/NotFound.jsx';
 import PredictionPage from './pages/PredictionPage.jsx';
 import PowerBiPage from './pages/PowerBIPage.jsx';
 import SOSAlertsPage from './pages/SOSAlertsPage.jsx';
+import AnnouncementsPage from './pages/AnnouncementsPage.jsx';
 
 // Power BI reports are configured through .env.local.
 const PBI_PAGES = [
-  {
-    path: 'heatmap',
-    title: 'Heat map',
-    src: import.meta.env.VITE_PBI_HEATMAP_URL,
-    envName: 'VITE_PBI_HEATMAP_URL',
-  },
   {
     path: 'analytics',
     title: 'Executive Analytics Dashboard',
@@ -37,6 +32,8 @@ export default function App() {
       <Route element={<MainLayout />}>
         <Route index element={<DashboardPage />} />
         <Route path="sos-alerts" element={<SOSAlertsPage />} />
+        <Route path="heatmap" element={<Navigate to="/sos-alerts" replace />} />
+        <Route path="announcements" element={<AnnouncementsPage />} />
         <Route path="incidents" element={<IncidentsPage />} />
         <Route path="incidents/:id" element={<IncidentDetailsPage />} />
 
