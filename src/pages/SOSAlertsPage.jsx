@@ -429,8 +429,8 @@ export default function SOSAlertsPage() {
         <Stat label="Active alerts" value={counts.active} tone="danger" icon="alert" />
         <Stat label="Acknowledged" value={counts.acknowledged} tone="warning" icon="clock" />
         <Stat label="Resolved" value={counts.resolved} tone="success" icon="shield" />
-        <Stat label="Cancelled" value={counts.cancelled} tone="neutral" icon="close" />
-        <Stat label="Total alerts" value={counts.total} tone="neutral" icon="list" />
+        <Stat label="Cancelled" value={counts.cancelled} tone="cancelled" icon="close" />
+        <Stat label="Total alerts" value={counts.total} tone="total" icon="list" />
       </div>
 
       <section className="sos-panel sos-map-panel">
