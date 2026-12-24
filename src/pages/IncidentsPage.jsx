@@ -201,11 +201,11 @@ export default function IncidentsPage() {
 
       <section className="inc-stats-grid" aria-label="Incident statistics">
         <StatCard label="Total cases" value={stats?.total} hint="All submitted reports" icon="file" tone="neutral" />
-        <StatCard label="Submitted" value={stats?.submitted} hint="Awaiting review" icon="inbox" tone="warning" />
-        <StatCard label="Under review" value={stats?.under_review} hint="Being assessed" icon="clock" tone="info" />
-        <StatCard label="In progress" value={stats?.in_progress} hint="Being handled" icon="trend" tone="info" />
-        <StatCard label="Resolved" value={stats?.resolved} hint="Successfully closed" icon="check" tone="success" />
-        <StatCard label="Rejected" value={stats?.rejected} hint="Not accepted" icon="alert" tone="danger" />
+        <StatCard label="Submitted" value={stats?.submitted} hint="Awaiting review" icon="inbox" tone="pending" />
+        <StatCard label="Under review" value={stats?.under_review} hint="Being assessed" icon="clock" tone="under-review" />
+        <StatCard label="In progress" value={stats?.in_progress} hint="Being handled" icon="trend" tone="in-progress" />
+        <StatCard label="Resolved" value={stats?.resolved} hint="Successfully closed" icon="check" tone="resolved" />
+        <StatCard label="Rejected" value={stats?.rejected} hint="Not accepted" icon="alert" tone="rejected" />
       </section>
 
       <section className="inc-panel">

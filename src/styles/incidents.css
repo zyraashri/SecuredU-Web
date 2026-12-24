@@ -73,6 +73,11 @@
 .inc-card__icon--info { color: #1d4ed8; background: #dbeafe; }
 .inc-card__icon--success { color: #15803d; background: #dcfce7; }
 .inc-card__icon--danger { color: #b91c1c; background: #fee2e2; }
+.inc-card__icon--pending { color: var(--status-pending-text); background: var(--status-pending-soft); }
+.inc-card__icon--under-review { color: var(--status-under-review-text); background: var(--status-under-review-soft); }
+.inc-card__icon--in-progress { color: var(--status-in-progress-text); background: var(--status-in-progress-soft); }
+.inc-card__icon--resolved { color: var(--status-resolved-text); background: var(--status-resolved-soft); }
+.inc-card__icon--rejected { color: var(--status-rejected-text); background: var(--status-rejected-soft); }
 
 .inc-card__content {
   display: grid;
@@ -410,24 +415,35 @@
 }
 
 .incident-status--submitted {
-  color: #92400e;
-  background: #fef3c7;
+  color: var(--status-pending-text);
+  background: var(--status-pending-soft);
 }
 
 .incident-status--under_review {
-  color: #1d4ed8;
-  background: #dbeafe;
+  color: var(--status-under-review-text);
+  background: var(--status-under-review-soft);
+}
+
+.incident-status--in_progress {
+  color: var(--status-in-progress-text);
+  background: var(--status-in-progress-soft);
 }
 
 .incident-status--resolved {
-  color: #166534;
-  background: #dcfce7;
+  color: var(--status-resolved-text);
+  background: var(--status-resolved-soft);
 }
 
 .incident-status--rejected {
-  color: #991b1b;
-  background: #fee2e2;
+  color: var(--status-rejected-text);
+  background: var(--status-rejected-soft);
 }
+
+.incident-status--submitted .incident-status__dot { background: var(--status-pending); }
+.incident-status--under_review .incident-status__dot { background: var(--status-under-review); }
+.incident-status--in_progress .incident-status__dot { background: var(--status-in-progress); }
+.incident-status--resolved .incident-status__dot { background: var(--status-resolved); }
+.incident-status--rejected .incident-status__dot { background: var(--status-rejected); }
 
 .incident-status--unknown {
   color: #475569;
@@ -779,11 +795,6 @@
     padding-right: 16px;
   }
 }
-.incident-status--in_progress {
-  color: #0f766e;
-  background: #ccfbf1;
-}
-
 @media (min-width: 1181px) {
   .inc-stats-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -327,10 +327,10 @@ export default function DashboardPage() {
             />
             {summary ? (
               <div className="dashboard-status-summary">
-                <StatusRow label="Submitted" value={summary.submittedCases} suppressed={summary.submittedCasesSuppressed} total={incidentTotal} tone="danger" />
-                <StatusRow label="Under review" value={summary.underReviewCases} suppressed={summary.underReviewCasesSuppressed} total={incidentTotal} tone="warning" />
-                <StatusRow label="Resolved" value={summary.resolvedCases} suppressed={summary.resolvedCasesSuppressed} total={incidentTotal} tone="success" />
-                <StatusRow label="Rejected" value={summary.rejectedCases} suppressed={summary.rejectedCasesSuppressed} total={incidentTotal} tone="muted" />
+                <StatusRow label="Submitted" value={summary.submittedCases} suppressed={summary.submittedCasesSuppressed} total={incidentTotal} tone="pending" />
+                <StatusRow label="Under review" value={summary.underReviewCases} suppressed={summary.underReviewCasesSuppressed} total={incidentTotal} tone="under-review" />
+                <StatusRow label="Resolved" value={summary.resolvedCases} suppressed={summary.resolvedCasesSuppressed} total={incidentTotal} tone="resolved" />
+                <StatusRow label="Rejected" value={summary.rejectedCases} suppressed={summary.rejectedCasesSuppressed} total={incidentTotal} tone="rejected" />
               </div>
             ) : (
               <EmptyState title={loading ? 'Loading incident statistics…' : 'Incident statistics unavailable'} />

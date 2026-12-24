@@ -22,7 +22,25 @@
   --accent-soft: #e3f3f1;
   --on-accent: #ffffff;
 
-  /* Semantic status colours — each has a solid, a soft background and a text tone */
+  /* Semantic status colours — shared with the SecureU mobile app.
+     Solid values identify each status; soft/text values keep badges readable. */
+  --status-pending: #E7A52B;
+  --status-pending-soft: #FFF4D6;
+  --status-pending-text: #805300;
+  --status-under-review: #8B70C8;
+  --status-under-review-soft: #F1ECFA;
+  --status-under-review-text: #5C438E;
+  --status-in-progress: #1687C9;
+  --status-in-progress-soft: #E5F3FB;
+  --status-in-progress-text: #0C5E8B;
+  --status-resolved: #24A967;
+  --status-resolved-soft: #E6F6ED;
+  --status-resolved-text: #176B42;
+  --status-rejected: #B00020;
+  --status-rejected-soft: #FCE8EC;
+  --status-rejected-text: #8F001A;
+
+  /* General semantic colours for non-incident UI and SOS states. */
   --danger: #b91c1c;
   --danger-soft: #fee2e2;
   --danger-text: #7f1d1d;

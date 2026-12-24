@@ -189,13 +189,13 @@
 }
 
 .dashboard-stat__icon--warning {
-  color: #9a5b08;
-  background: #fff3d6;
+  color: var(--status-pending-text);
+  background: var(--status-pending-soft);
 }
 
 .dashboard-stat__icon--success {
-  color: #18794e;
-  background: #e1f7eb;
+  color: var(--status-resolved-text);
+  background: var(--status-resolved-soft);
 }
 
 .dashboard-stat__content {
@@ -536,6 +536,11 @@
 .dashboard-progress__fill--warning { background: #e2a63c; }
 .dashboard-progress__fill--success { background: #39a875; }
 .dashboard-progress__fill--muted { background: #94a3b8; }
+.dashboard-progress__fill--pending { background: var(--status-pending); }
+.dashboard-progress__fill--under-review { background: var(--status-under-review); }
+.dashboard-progress__fill--in-progress { background: var(--status-in-progress); }
+.dashboard-progress__fill--resolved { background: var(--status-resolved); }
+.dashboard-progress__fill--rejected { background: var(--status-rejected); }
 
 .dashboard-empty {
   display: grid;
