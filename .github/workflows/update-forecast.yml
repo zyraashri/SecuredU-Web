@@ -3,8 +3,8 @@ name: Update forecast
 on:
   schedule:
     - cron: '0 3 * * *'
-      timezone: 'Asia/Kuala_Lumpur'        # lets you run it by hand from the Actions tab
-
+      timezone: 'Asia/Kuala_Lumpur'   # every day at 3:00 AM Malaysia time
+  workflow_dispatch:                  # lets you run it by hand from the Actions tab
 jobs:
   predict:
     runs-on: ubuntu-latest
