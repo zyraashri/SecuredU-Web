@@ -2,8 +2,8 @@ name: Update forecast
 
 on:
   schedule:
-    - cron: "0 19 * * *"   # every day at 03:00 Malaysia time (19:00 UTC)
-  workflow_dispatch:        # lets you run it by hand from the Actions tab
+    - cron: '0 3 * * *'
+      timezone: 'Asia/Kuala_Lumpur'        # lets you run it by hand from the Actions tab
 
 jobs:
   predict:
