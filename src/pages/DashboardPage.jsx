@@ -9,8 +9,7 @@ import '../styles/dashboard.css';
 const REFRESH_INTERVAL_MS = 30_000;
 const EMPTY_HEAT = [];
 
-function displayCount(value, suppressed = false) {
-  if (suppressed) return '<5';
+function displayCount(value) {
   if (value === null || value === undefined) return '—';
   return Number(value).toLocaleString('en-MY');
 }
@@ -72,9 +71,9 @@ function EmptyState({ title, description, icon = 'shield' }) {
   );
 }
 
-function StatusRow({ label, value, suppressed, total, tone }) {
-  const numericValue = Number(value) || 0;
-  const percentage = total > 0 && !suppressed
+function StatusRow({ label, value, total, tone }) {
+  const numericValue = Number(value ?? 0) || 0;
+  const percentage = total > 0
     ? Math.min(100, (numericValue / total) * 100)
     : 0;
 
@@ -82,7 +81,7 @@ function StatusRow({ label, value, suppressed, total, tone }) {
     <div className="dashboard-status-row">
       <div className="dashboard-status-row__label">
         <span>{label}</span>
-        <strong>{displayCount(value, suppressed)}</strong>
+        <strong>{displayCount(numericValue)}</strong>
       </div>
       <div className="dashboard-progress" aria-hidden="true">
         <span
@@ -116,9 +115,7 @@ function ActivityTable({ items, loading }) {
           </tr>
         </thead>
         <tbody>
-          {items.map((item) => {
-            const suppressed = Boolean(item.suppressed) || item.value == null;
-            return (
+          {items.map((item) => (
               <tr key={item.date ?? item.day}>
                 <td className="dashboard-table__date">{formatDate(item.date)}</td>
                 <td>
@@ -128,11 +125,10 @@ function ActivityTable({ items, loading }) {
                   </span>
                 </td>
                 <td className="dashboard-table__numeric dashboard-table__count">
-                  {displayCount(item.value, suppressed)}
+                  {displayCount(item.value ?? 0)}
                 </td>
               </tr>
-            );
-          })}
+          ))}
         </tbody>
       </table>
     </div>
@@ -249,28 +245,28 @@ export default function DashboardPage() {
         <StatCard
           icon="list"
           label="Total cases"
-          value={displayCount(summary?.totalCases, summary?.totalCasesSuppressed)}
+          value={summary ? displayCount(summary.totalCases ?? 0) : '—'}
           helper="All submitted reports"
           tone="teal"
         />
         <StatCard
           icon="alert"
           label="Total SOS alerts"
-          value={displayCount(summary?.totalSosAlerts, summary?.totalSosAlertsSuppressed)}
+          value={summary ? displayCount(summary.totalSosAlerts ?? 0) : '—'}
           helper="All recorded emergency alerts"
           tone="danger"
         />
         <StatCard
           icon="clock"
           label="Pending cases"
-          value={displayCount(summary?.pendingCases, summary?.pendingCasesSuppressed)}
+          value={summary ? displayCount(summary.pendingCases ?? 0) : '—'}
           helper="Submitted and under review"
           tone="warning"
         />
         <StatCard
           icon="shield"
           label="Resolved cases"
-          value={displayCount(summary?.resolvedCases, summary?.resolvedCasesSuppressed)}
+          value={summary ? displayCount(summary.resolvedCases ?? 0) : '—'}
           helper="Successfully closed reports"
           tone="success"
         />
@@ -327,10 +323,36 @@ export default function DashboardPage() {
             />
             {summary ? (
               <div className="dashboard-status-summary">
-                <StatusRow label="Submitted" value={summary.submittedCases} suppressed={summary.submittedCasesSuppressed} total={incidentTotal} tone="pending" />
-                <StatusRow label="Under review" value={summary.underReviewCases} suppressed={summary.underReviewCasesSuppressed} total={incidentTotal} tone="under-review" />
-                <StatusRow label="Resolved" value={summary.resolvedCases} suppressed={summary.resolvedCasesSuppressed} total={incidentTotal} tone="resolved" />
-                <StatusRow label="Rejected" value={summary.rejectedCases} suppressed={summary.rejectedCasesSuppressed} total={incidentTotal} tone="rejected" />
+                <StatusRow
+                  label="Submitted"
+                  value={summary.submittedCases ?? 0}
+                  total={incidentTotal}
+                  tone="warning"
+                />
+                <StatusRow
+                  label="Under review"
+                  value={summary.underReviewCases ?? 0}
+                  total={incidentTotal}
+                  tone="warning"
+                />
+                <StatusRow
+                  label="In progress"
+                  value={summary.inProgressCases ?? 0}
+                  total={incidentTotal}
+                  tone="danger"
+                />
+                <StatusRow
+                  label="Resolved"
+                  value={summary.resolvedCases ?? 0}
+                  total={incidentTotal}
+                  tone="success"
+                />
+                <StatusRow
+                  label="Rejected"
+                  value={summary.rejectedCases ?? 0}
+                  total={incidentTotal}
+                  tone="muted"
+                />
               </div>
             ) : (
               <EmptyState title={loading ? 'Loading incident statistics…' : 'Incident statistics unavailable'} />
@@ -344,10 +366,30 @@ export default function DashboardPage() {
             />
             {summary ? (
               <div className="dashboard-status-summary">
-                <StatusRow label="Active" value={summary.activeSosAlerts} suppressed={summary.activeSosAlertsSuppressed} total={sosTotal} tone="danger" />
-                <StatusRow label="Acknowledged" value={summary.acknowledgedSosAlerts} suppressed={summary.acknowledgedSosAlertsSuppressed} total={sosTotal} tone="warning" />
-                <StatusRow label="Resolved" value={summary.resolvedSosAlerts} suppressed={summary.resolvedSosAlertsSuppressed} total={sosTotal} tone="success" />
-                <StatusRow label="Cancelled" value={summary.cancelledSosAlerts} suppressed={summary.cancelledSosAlertsSuppressed} total={sosTotal} tone="muted" />
+                <StatusRow
+                  label="Active"
+                  value={summary.activeSosAlerts ?? 0}
+                  total={sosTotal}
+                  tone="danger"
+                />
+                <StatusRow
+                  label="Acknowledged"
+                  value={summary.acknowledgedSosAlerts ?? 0}
+                  total={sosTotal}
+                  tone="warning"
+                />
+                <StatusRow
+                  label="Resolved"
+                  value={summary.resolvedSosAlerts ?? 0}
+                  total={sosTotal}
+                  tone="success"
+                />
+                <StatusRow
+                  label="Cancelled"
+                  value={summary.cancelledSosAlerts ?? 0}
+                  total={sosTotal}
+                  tone="muted"
+                />
               </div>
             ) : (
               <EmptyState title={loading ? 'Loading SOS statistics…' : 'SOS statistics unavailable'} />
