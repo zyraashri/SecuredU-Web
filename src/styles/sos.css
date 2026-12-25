@@ -102,16 +102,6 @@
   background: #eff3f6;
 }
 
-.sos-stat__icon--cancelled {
-  color: #7c3aed;
-  background: #f3e8ff;
-}
-
-.sos-stat__icon--total {
-  color: #2563eb;
-  background: #eff6ff;
-}
-
 .sos-stat > div {
   display: grid;
   gap: 3px;
@@ -1013,7 +1003,7 @@
 .sos-emergency-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 140;
+  z-index: 999999;
   display: grid;
   place-items: center;
   padding: 20px;

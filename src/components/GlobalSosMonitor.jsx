@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { getSosAlerts, updateSosStatus } from '../services/sosAlerts.js';
@@ -51,7 +52,7 @@ function EmergencyAlertModal({ alert, busy, onDismiss, onViewDetails, onAcknowle
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${alert.latitude},${alert.longitude}`)}`
     : null;
 
-  return (
+  return createPortal(
     <div className="sos-emergency-backdrop" role="presentation">
       <section className="sos-emergency" role="alertdialog" aria-modal="true" aria-labelledby="global-sos-title">
         <header className="sos-emergency__header">
@@ -93,7 +94,8 @@ function EmergencyAlertModal({ alert, busy, onDismiss, onViewDetails, onAcknowle
           <p className="sos-emergency__hint">Dismissing this notification does not cancel or resolve the SOS alert.</p>
         </div>
       </section>
-    </div>
+    </div>,
+    document.body
   );
 }
 
