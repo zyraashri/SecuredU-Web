@@ -91,8 +91,8 @@ async function requireDemoAlert(sosId: string) {
     .maybeSingle();
 
   if (profileError) throw new Error(profileError.message);
-  if (!profile || profile.user_type !== 'student' || profile.is_fyp_demo !== true) {
-    throw new Error('The linked student profile is not approved for the FYP demonstration.');
+  if (!profile || profile.is_fyp_demo !== true) {
+    throw new Error('The linked profile is not approved for the FYP demonstration.');
   }
 
   return alert as { sosID: string; user_id: string; status: string; reference_code: string | null };
@@ -117,10 +117,9 @@ async function listAlerts() {
     admin.from('profiles')
       .select('id, full_name, phone, user_type, is_fyp_demo')
       .in('id', userIds)
-      .eq('user_type', 'student')
       .eq('is_fyp_demo', true),
     admin.from('sos_response_assignments')
-      .select('sos_id, assigned_officer_id, assignment_note, acknowledged_at, resolved_at, cancelled_at, estimated_arrival_at, updated_at')
+      .select('sos_id, assigned_officer_id, officer_name, assignment_note, acknowledged_at, resolved_at, cancelled_at, estimated_arrival_at, updated_at')
       .in('sos_id', sosIds),
   ]);
 
@@ -153,7 +152,9 @@ async function listAlerts() {
         student: profileMap.get(alert.user_id),
         response,
         estimated_arrival_at: alert.estimated_arrival_at ?? response?.estimated_arrival_at ?? null,
-        officer: response?.assigned_officer_id ? officerMap.get(response.assigned_officer_id) ?? null : null,
+        officer: response?.officer_name
+          ? { full_name: response.officer_name, role_title: 'OSEM officer' }
+          : response?.assigned_officer_id ? officerMap.get(response.assigned_officer_id) ?? null : null,
       };
     });
 }
@@ -283,26 +284,20 @@ async function updateStatus(body: Record<string, unknown>) {
 
 async function assignOfficer(body: Record<string, unknown>) {
   const sosId = String(body.sosId ?? '');
-  const officerId = String(body.officerId ?? '');
+  const officerName = typeof body.officerName === 'string' ? body.officerName.trim().slice(0, 120) : '';
+  if (!officerName) throw new Error('Type the officer name first.');
   const note = typeof body.note === 'string' ? body.note.trim().slice(0, 1000) : '';
   const eta = parseEta(body.estimatedArrivalAt);
   const alert = await requireDemoAlert(sosId);
   if (!['active', 'acknowledged'].includes(alert.status)) throw new Error('Officers can only be assigned to active or acknowledged alerts.');
 
-  const { data: officer, error: officerError } = await admin
-    .from('osem_officers')
-    .select('id, full_name, role_title, duty_status, is_active')
-    .eq('id', officerId)
-    .eq('is_active', true)
-    .eq('duty_status', 'on_duty')
-    .maybeSingle();
-  if (officerError) throw new Error(officerError.message);
-  if (!officer) throw new Error('The selected officer is not currently on duty.');
+  const officer = { full_name: officerName };
 
   const now = new Date().toISOString();
   const assignmentPatch: Record<string, unknown> = {
     sos_id: sosId,
-    assigned_officer_id: officerId,
+    assigned_officer_id: null,
+    officer_name: officerName,
     assignment_note: note || null,
     updated_at: now,
   };
@@ -323,15 +318,13 @@ async function assignOfficer(body: Record<string, unknown>) {
   await recordActivity({
     sos_id: sosId,
     action: 'officer_assigned',
-    officer_id: officerId,
-    note: note || null,
+    note: note ? `${officerName}: ${note}` : officerName,
   });
 
   if (eta) {
     await recordActivity({
       sos_id: sosId,
       action: 'eta_updated',
-      officer_id: officerId,
       note: `Estimated arrival: ${formatEta(eta)}`,
     });
     await notifyStudent(

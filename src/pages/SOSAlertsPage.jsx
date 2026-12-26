@@ -105,7 +105,7 @@ function displayReference(alert) {
 }
 
 function AlertDetails({ alert, officers, history, historyLoading, onClose, onUpdate, onAssign, onAddNote, onSaveEta, onLoadHistory, busyId }) {
-  const [officerId, setOfficerId] = useState(alert?.response?.assigned_officer_id ?? '');
+  const [officerName, setOfficerName] = useState(alert?.officer?.full_name ?? '');
   const [assignmentNote, setAssignmentNote] = useState('');
   const [responseNote, setResponseNote] = useState('');
   const [etaValue, setEtaValue] = useState(toLocalDateTimeInput(alert?.response?.estimated_arrival_at));
@@ -154,14 +154,11 @@ function AlertDetails({ alert, officers, history, historyLoading, onClose, onUpd
             ) : <p className="sos-muted sos-no-officer">No officer assigned yet.</p>}
             {['active', 'acknowledged'].includes(alert.status) && (
               <div className="sos-assignment-form">
-                <label htmlFor="sos-officer-select">Assign an on-duty officer</label>
-                <select id="sos-officer-select" value={officerId} onChange={(event) => setOfficerId(event.target.value)}>
-                  <option value="">Choose an officer</option>
-                  {officers.map((officer) => <option key={officer.id} value={officer.id}>{officer.full_name} · {officer.role_title}</option>)}
-                </select>
-                <label htmlFor="sos-assignment-note">Assignment note <span>Optional</span></label>
-                <textarea id="sos-assignment-note" rows={2} maxLength={1000} value={assignmentNote} onChange={(event) => setAssignmentNote(event.target.value)} placeholder="e.g. Campus patrol team is responding…" />
-                <button className="sos-button sos-button--primary" type="button" disabled={busy || !officerId} onClick={() => onAssign(alert, officerId, assignmentNote, etaValue)}>{busy ? 'Saving…' : alert.officer ? 'Reassign officer' : 'Assign officer'}</button>
+                <label htmlFor="sos-officer-select">Officer on duty</label>
+<input id="sos-officer-select" type="text" maxLength={120} placeholder="e.g. Br. Ahmad bin Ali" value={officerName} onChange={(event) => setOfficerName(event.target.value)} />
+<label htmlFor="sos-assignment-note">Assignment note <span>Optional</span></label>
+<textarea id="sos-assignment-note" rows={2} maxLength={1000} value={assignmentNote} onChange={(event) => setAssignmentNote(event.target.value)} placeholder="e.g. Campus patrol team is responding…" />
+<button className="sos-button sos-button--primary" type="button" disabled={busy || !officerName.trim()} onClick={() => onAssign(alert, officerName, assignmentNote, etaValue)}>{busy ? 'Saving…' : alert.officer ? 'Reassign officer' : 'Assign officer'}</button>
               </div>
             )}
           </section>

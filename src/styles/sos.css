@@ -1378,3 +1378,15 @@
     transition: none;
   }
 }
+
+
+
+
+.sos-assignment-form input[type="text"] {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #d7e0e7;
+  border-radius: 10px;
+  font: inherit;
+}

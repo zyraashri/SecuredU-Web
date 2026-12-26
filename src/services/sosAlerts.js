@@ -101,18 +101,18 @@ export async function updateSosStatus(
 
 export async function assignSosOfficer(
   sosId,
-  officerId,
+  officerName,
   note = '',
   estimatedArrivalAt = null
 ) {
-  if (!officerId) {
-    throw new Error('Choose an on-duty officer first.');
+  if (!officerName.trim()) {
+    throw new Error('Type the officer name first.');
   }
 
   return invokeManagement({
     action: 'assign_officer',
     sosId,
-    officerId,
+    officerName: officerName.trim(),
     note: note.trim(),
     estimatedArrivalAt,
   });
