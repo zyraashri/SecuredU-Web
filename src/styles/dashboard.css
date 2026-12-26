@@ -286,6 +286,7 @@
 
 .dashboard-map-wrap .pp-map {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   border-radius: 13px;
   background: #edf2f1;
